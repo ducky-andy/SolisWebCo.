@@ -220,3 +220,38 @@ background:linear-gradient(var(--hot),var(--hot)) right 6px top 6px/18px 3px no-
 .strip li,.strip li:first-child{color:var(--ink);border:0;padding:.7rem .3rem;gap:.45rem;font-size:.7rem;letter-spacing:.08em}
 .strip svg{width:1rem;height:1rem;color:var(--hot)}
 @media(max-width:800px){.strip{border-radius:16px;padding:.4rem}}
+/* a different layout for each section */
+/* top numbers: no boxes, just a blue bar */
+.stats div,.stats div:hover{background:#fff;color:var(--ink);border:0;border-left:5px solid var(--hot);border-radius:0;box-shadow:none;translate:none}
+.stats div:hover b{color:var(--hot)}
+/* services: numbered list */
+body[data-page=index] #services .infos{grid-template-columns:1fr;gap:0;counter-reset:s}
+#services .info,#services .info:hover{counter-increment:s;position:relative;margin:0;padding:1.2rem .5rem 1.2rem 4.5rem;border:0;border-bottom:1px solid #00000033;border-radius:0;box-shadow:none;background:#ffffffe6;translate:none}
+#services .info::before{content:"0" counter(s);position:absolute;left:.5rem;top:1rem;font-size:2rem;font-weight:700;color:var(--hot)}
+/* plans: one joined table with a dark middle column */
+body[data-page=index] #plans .infos{gap:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+#plans .info,#plans .info:hover{margin:0;border:0;border-radius:0;box-shadow:none;background:#fff;translate:none;text-align:center}
+#plans .does{list-style-position:inside;padding:0}
+#plans .info:nth-child(2){background:var(--ink);color:#fff}
+#plans .info:nth-child(2) *:not(.btn){color:#fff}
+/* process: timeline */
+body[data-page=index] #process .infos{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:p}
+#process .info,#process .info:hover{counter-increment:p;position:relative;margin:0;padding:3.5rem .8rem 1rem;border:0;border-top:3px solid var(--hot);border-radius:0;box-shadow:none;background:none;translate:none;text-align:center}
+#process .info::before{content:counter(p);position:absolute;top:-1.3rem;left:50%;translate:-50% 0;width:2.4rem;height:2.4rem;line-height:2.4rem;border-radius:50%;background:var(--hot);color:#fff;font-weight:700}
+#process .eye{display:none}
+#process h2{margin-bottom:2.5rem}
+/* live work: slim cards with a blue top edge */
+.flip .face{border:1px solid #00000033;border-top:6px solid var(--hot);border-radius:0 0 18px 18px;box-shadow:0 10px 24px #0000001a;background:#fff}
+@media(max-width:700px){body[data-page=index] #process .infos{grid-template-columns:1fr;gap:2rem}}
+/* one theme for the remaining boxes: blue top edge, rounded bottom, soft shadow */
+details.win,form.win,body[data-page=index] .view,body[data-page=index] #plans .infos{border:1px solid #00000033;border-top:6px solid var(--hot);border-radius:0 0 18px 18px;box-shadow:0 10px 24px #0000001a;background:#fff}
+details.win:hover,form.win:hover{translate:none;border-color:#00000033;border-top-color:var(--hot)}
+/* solid panel so the timeline stands clear of the grid */
+body[data-page=index] #process{background:#fff;border:1px solid #00000033;border-top:6px solid var(--hot);border-radius:0 0 18px 18px;box-shadow:0 10px 24px #0000001a;padding:1.5rem 1.2rem 2rem}
+.stats h2{margin:0}
+/* one solid card design for every box */
+.stats div,.stats div:hover,body[data-page=index] #services .infos,body[data-page=index] #process,body[data-page=index] #plans .infos,body[data-page=index] .view,.flip .face,details.win,details.win:hover,form.win,form.win:hover{background:#fff;border:2px solid #14141466;border-top:6px solid var(--hot);border-radius:0 0 18px 18px;box-shadow:0 12px 26px #00000026;translate:none}
+.stats div,.stats div:hover{padding:1.2rem 1.5rem}
+body[data-page=index] #services .infos{overflow:hidden}
+#services .info,#services .info:hover{background:#fff}
+#services .info:last-child{border-bottom:0}
