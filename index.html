@@ -32,8 +32,17 @@ decode:(s,w)=>{let n=0;const id=setInterval(()=>{n+=.5;s.textContent=[...w].map(
 document.querySelectorAll('.hero h1 span').forEach((s,i)=>{let now=sets[i][0];(function next(){setTimeout(()=>{now=pick(sets[i].filter(w=>w!==now));s.style.color=pick(['var(--blue)','var(--ink)']);fx[pick(Object.keys(fx))](s,now);next()},2000+Math.random()*4000)})()})}
 // measure the sticky header so the work section fills what is left of the screen
 const fit=()=>document.documentElement.style.setProperty('--navh',document.querySelector('body>nav').offsetHeight+'px');fit();addEventListener('resize',fit);addEventListener('load',fit);
-</script><script>// one scroll moves between the introduction and the next section, with a fade and rise
-{const more=document.getElementById('more'),hero=document.querySelector('.hero'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=scrollY,user=false,busy=false;
-['wheel','touchmove','keydown'].forEach(n=>addEventListener(n,()=>user=true,{passive:true}));addEventListener('click',()=>user=false,true);
-const go=(top,el)=>{busy=true;scrollTo({top,behavior:calm?'auto':'smooth'});if(!calm)el.animate([{opacity:0,transform:'translateY('+(top?'60px':'-60px')+') scale(.97)'},{opacity:1,transform:'none'}],{duration:800,easing:'ease-out'});setTimeout(()=>{busy=false;last=scrollY},900)};
-addEventListener('scroll',()=>{const t=more.offsetTop,y=scrollY,was=last;last=y;if(busy||!user)return;if(y>was&&was<t*.5&&y<t-2)go(t,more);else if(y<was&&was>=t-2&&y<t-2)go(0,hero)},{passive:true})}</script></body></html>
+</script><script>// animated glide between the introduction and the second section
+{const more=document.getElementById('more'),hero=document.querySelector('.hero'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false,quiet=0,sx=0,sy=null;
+const glide=to=>{busy=true;const from=scrollY,start=performance.now(),ms=calm?0:1000;
+const step=now=>{const p=ms?Math.min(1,(now-start)/ms):1,e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2,q=to?e:1-e;
+scrollTo({top:from+(to-from)*e,behavior:'instant'});
+hero.style.opacity=1-.8*q;hero.style.transform='scale('+(1-.08*q)+')';more.style.opacity=.2+.8*q;more.style.transform='translateY('+90*(1-q)+'px)';
+if(p<1)requestAnimationFrame(step);else{busy=false;[hero,more].forEach(x=>x.style.opacity=x.style.transform='')}};requestAnimationFrame(step)};
+// where to go for a scroll in this direction, or null to scroll normally
+const target=d=>{const t=Math.round(more.getBoundingClientRect().top+scrollY),y=scrollY,seen=[...hero.querySelectorAll('.btn')].pop().getBoundingClientRect().bottom+y-innerHeight;
+if(d>0&&y<t-4&&y>=seen-4)return t;if(d<0&&y>4&&y<=t+4)return 0;return null};
+addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const now=performance.now(),same=now-quiet<180;
+if(busy||(same&&quiet)){e.preventDefault();quiet=now;return}quiet=0;const to=target(e.deltaY);if(to!==null){e.preventDefault();quiet=now;glide(to)}},{passive:false});
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(e.touches.length>1)return;if(busy){e.preventDefault();return}if(sy===null)return;const d=sy-e.touches[0].clientY;if(Math.abs(d)<Math.abs(sx-e.touches[0].clientX))return;const to=target(d);if(to===null)return;e.preventDefault();if(Math.abs(d)>20){sy=null;glide(to)}},{passive:false})}</script></body></html>
