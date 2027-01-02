@@ -1,8 +1,0 @@
-/* black theme: loaded last */
-:root{--ink:#fff;--line:#ffffff40;color-scheme:dark}
-html{background:#000!important}body{background:transparent!important;color:#fff}a{color:#7ab0ff}
-.pill,.btn,#jump,.info:not(.flip),.flip .face,.win,.win:hover,.view,.strip,.strip li,.site-foot,footer,#process,#services .info,#plans .infos,#services .infos,#plans>p,input,textarea,select{background-color:#0b0f1a!important;color:#fff!important}
-.btn.hot,.pill:hover,.btn:hover,#jump:hover,.pill:focus-visible,.btn:focus-visible{background-color:#1d5fe0!important}
-.pill,.btn,#jump{box-shadow:4px 4px 0 #1d5fe0!important}.site-foot{box-shadow:0 0 0 100vmax #0b0f1a!important}.strip li{background:none!important}body>nav,body>nav::before,body>nav::after{background:#000!important;box-shadow:none!important}#plans ul{list-style:none;padding:0}
-.roll{grid-column:1/-1;min-width:0;overflow:hidden;white-space:nowrap;border-block:2px solid #1d5fe0;background:#000;padding:.6rem 0}.roll>div{display:inline-block;font:800 clamp(1.8rem,5vw,3.6rem)/1.3 Orbitron,sans-serif;color:#fff}
-.site-foot h3{color:#fff!important}body{padding-bottom:0!important}main{padding-bottom:1rem!important}body .site-foot,body footer{padding-bottom:1rem!important;margin-bottom:0!important}.site-foot .foot-base p{margin-bottom:0}
