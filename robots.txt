@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soliswebco.pages.dev/sitemap.xml
