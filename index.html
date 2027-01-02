@@ -45,4 +45,4 @@ if(d>0&&y<t-4&&y>=seen-4)return t;if(d<0&&y>4&&y<=t+4)return 0;return null};
 addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const now=performance.now(),same=now-quiet<180;
 if(busy||(same&&quiet)){e.preventDefault();quiet=now;return}quiet=0;const to=target(e.deltaY);if(to!==null){e.preventDefault();quiet=now;glide(to)}},{passive:false});
 addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(e.touches.length>1)return;if(busy){e.preventDefault();return}if(sy===null)return;const d=sy-e.touches[0].clientY;if(Math.abs(d)<Math.abs(sx-e.touches[0].clientX))return;const to=target(d);if(to===null)return;e.preventDefault();if(Math.abs(d)>20){sy=null;glide(to)}},{passive:false})}</script></body></html>
+addEventListener('touchmove',e=>{if(e.touches.length>1)return;if(busy){e.preventDefault();return}if(sy===null)return;const d=sy-e.touches[0].clientY;if(Math.abs(d)<Math.abs(sx-e.touches[0].clientX))return;const to=target(d);if(to===null)return;e.preventDefault();if(Math.abs(d)>20){sy=null;glide(to)}},{passive:false})}</script><script src="motion.js"></script></body></html>
