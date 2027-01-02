@@ -1,5 +1,5 @@
-.x,.xfoot{font-family:'Exo 2',system-ui,sans-serif;max-width:76rem;margin:auto}
-body .x{padding:4.5rem 0}.x h1,.x h2,.x h3,.xfoot b{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:0}
+.x{font-family:'Exo 2',system-ui,sans-serif;max-width:76rem;margin:auto}
+body .x{padding:4.5rem 0}.x h1,.x h2,.x h3{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:0}
 .x h2{font-size:clamp(1.7rem,4.5vw,3rem);margin:0 0 1rem}.x h3{font-size:1.1rem}.x>p{max-width:40rem;font-size:1.1rem}
 .panel,.xcard,.xform,.rack details,.faq details{background:#070b16;border:1px solid #1d5fe088;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .rack{border-inline:10px solid #1d5fe0;padding:0 .6rem;display:grid;gap:.5rem;margin-top:1.5rem}
@@ -27,13 +27,14 @@ thead th{font:800 1rem Orbitron,sans-serif;vertical-align:bottom;border-bottom:4
 .cta{background:#1d5fe0;padding:3rem clamp(1.2rem,5vw,4rem)!important;clip-path:polygon(0 0,calc(100% - 50px) 0,100% 50px,100% 100%,50px 100%,0 calc(100% - 50px))}
 .xcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1rem}.xcard{padding:1.5rem;border-top:5px solid #1d5fe0}
 .xform{padding:1.8rem;max-width:46rem;border-top:5px solid #1d5fe0}
-.xfoot{border-top:3px solid #1d5fe0;padding:3rem 0 1rem}.xfoot b{display:block;font-size:clamp(2rem,8.4vw,6.4rem);line-height:1.1;margin-bottom:1.5rem}.xfoot a{display:inline-block;margin:0 1.2rem .6rem 0}
 @media(max-width:800px){.work{grid-template-columns:1fr}.path{grid-template-columns:1fr;gap:1rem}.path::before{display:none}.path button{display:flex;align-items:center;gap:1rem}.path button::before{margin:0;flex:none}}
 @media(prefers-reduced-motion:reduce){.path::before{animation:none}}
 /* keep older page styles from bending the new sections */
-body main>.x,body .x,.xfoot{display:block;width:100%;box-sizing:border-box}
+body main>.x,body .x{display:block;width:100%;box-sizing:border-box}
 body main>.cta{width:100%}
 body span#services,body span#work,body span#plans,body span#process{all:unset}
 .x .two{display:grid}
 body main>#more.x{display:block!important}
 body[data-page] main span#process{display:block!important;border:0!important;padding:0!important;margin:0!important;background:none!important}
+/* land below the sticky banner */
+body main>#more.x,body span#services,body span#work,body span#plans,body span#process{scroll-margin-top:var(--navh,4.5rem)!important}
