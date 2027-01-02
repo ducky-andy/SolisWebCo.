@@ -17,7 +17,7 @@ function draw(){t+=.0025;x.clearRect(0,0,W,H);grid();x.fillStyle='#000';
 stars.forEach(([sx,sy,o,z],n)=>{const p=push[n];let X=sx*W,Y=sy*H*.46;
 if(!still){const dx=X+p[0]-px,dy=Y+p[1]-py,far=Math.hypot(dx,dy)||1;if(far<130){const f=(1-far/130)*3.2;p[2]+=dx/far*f;p[3]+=dy/far*f}
 p[2]=(p[2]-p[0]*.04)*.88;p[3]=(p[3]-p[1]*.04)*.88;p[0]+=p[2];p[1]+=p[3];X+=p[0];Y+=p[1]}
-x.globalAlpha=.7+.3*Math.sin(t*14+o);x.beginPath();x.arc(X,Y,z,0,7);x.fill()});
+x.fillStyle=matchMedia('(hover:hover) and (pointer:fine)').matches&&Math.hypot(X-px,Y-py)<130?'#1d5fe0':'#000';x.globalAlpha=.7+.3*Math.sin(t*14+o);x.beginPath();x.arc(X,Y,z,0,7);x.fill()});
 x.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
 draw();addEventListener('resize',()=>{size();if(still)draw()});
 const q=s=>document.querySelectorAll(s);
